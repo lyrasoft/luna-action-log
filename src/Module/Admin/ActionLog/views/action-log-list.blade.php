@@ -155,15 +155,15 @@ $browser = $app->retrieve(BrowserNext::class);
                         </td>
 
                         <td>
-                            {!! $actionLogService->formatTask($item) !!}
+                            {{ $actionLogService->formatTask($item) }}
                         </td>
 
                         <td>
-                            {!! $actionLogService->formatEntity($item) !!}
+                            {{ $actionLogService->formatEntity($item) }}
                         </td>
 
                         <td class="text-wrap">
-                            {!! $item->ids !!}
+                            {{ $item->ids }}
                         </td>
 
                         <td>

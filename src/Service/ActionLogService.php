@@ -98,10 +98,25 @@ class ActionLogService implements EventAwareInterface
             $this->browser->osString()
         );
         $log->url = $appRequest->getSystemUri()->full();
-        $log->task = TypeCast::forceString($appRequest->input('task'));
-        $log->ids = json_encode(
-            $input['id'] ?? $input['ids'] ?? $input['item']['id'] ?? null
-        );
+        $task = $appRequest->input('task');
+        $task = is_scalar($task) ? (string) $task : '';
+        $log->task = preg_match('/^.{0,255}/us', $task, $matches) ? $matches[0] : '';
+
+        $ids = $input['id'] ?? $input['ids'] ?? $input['item']['id'] ?? null;
+
+        if (is_array($ids)) {
+            foreach ($ids as $id) {
+                if (!is_string($id) && !is_int($id)) {
+                    $ids = null;
+                    break;
+                }
+            }
+        } elseif (!is_string($ids) && !is_int($ids)) {
+            $ids = null;
+        }
+
+        $encodedIds = json_encode($ids, JSON_INVALID_UTF8_SUBSTITUTE);
+        $log->ids = $encodedIds !== false && strlen($encodedIds) <= 65535 ? $encodedIds : 'null';
         $log->ua = $appRequest->getHeader('user-agent');
         $log->referrer = $request->getServerParams()['HTTP_REFERER'] ?? '';
         $log->body = $this->hideBody($appRequest->input());
