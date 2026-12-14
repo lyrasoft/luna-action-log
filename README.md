@@ -288,4 +288,8 @@ Register this subscriber to `etc/app/main.config.php`:
 
 The text you return from event will show at table list:
 
+Task and entity event text is displayed as plain text; HTML is escaped.
+Request tasks are limited to 255 characters. Request IDs must be strings, integers, or arrays of
+those values; invalid IDs or JSON exceeding 65,535 bytes are recorded as `null`.
+
 ![tasks](https://github.com/lyrasoft/luna-action-log/assets/1639206/6c47f458-9432-4336-89bd-61ad3e776bf0)
